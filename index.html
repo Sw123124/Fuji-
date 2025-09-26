@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link-in-Bio - Neon Shadow</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000;
+            color: #fff;
+            transition: filter 1s ease-in-out;
+            margin: 0;
+            overflow: hidden; /* Prevent scrolling during initial load */
+            /* Custom Cursor - ใช้รูปภาพของคุณเป็นเคอร์เซอร์ */
+            /* New: เคอร์เซอร์ใหม่ตามคำขอ */
+            cursor: url('https://pic.in.th/image/%E0%B8%AA%E0%B8%B5%E0%B9%80%E0%B8%82%E0%B8%B5%E0%B8%A2%E0%B8%A7-%E0%B8%99%E0%B9%88%E0%B8%B2%E0%B8%A3%E0%B8%B1%E0%B8%81-%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%9A%E0%B8%87%E0%B9%88%E0%B8%B2%E0%B8%A2-%E0%B8%82%E0%B8%AD%E0%B8%9A%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B2%E0%B8%A9-%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3-A4-%E0%B9%81%E0%B8%99%E0%B8%A7%E0%B8%99%E0%B8%AD%E0%B8%99-%2819%29.yyCEyA'), auto;
+        }
+
+        /* --- Global Background GIF --- */
+        #gif-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.pinimg.com/originals/c3/1b/6e/c31b6e548ac59b76cca75fe791d57066.gif');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -2; /* Below overlay */
+        }
+        
+        /* Overlay to make the background GIF dark and blurred */
+        #gif-background::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Apply dark overlay and blur effect on the main content */
+            background-color: rgba(0, 0, 0, 0.4); 
+            filter: blur(4px) brightness(0.7); /* Reduced blur for clearer background */
+            transition: all 1s ease-in-out;
+        }
+
+        /* --- Splash Screen (Intro) --- */
+        #intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 1s ease-in-out, visibility 1s ease-in-out;
+            text-align: center;
+        }
+
+        #intro-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { 
+                text-shadow: 0 0 5px rgba(255, 255, 255, 0.6), 0 0 10px rgba(255, 255, 255, 0.4);
+                opacity: 0.9;
+            }
+            50% { 
+                text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #fff;
+                opacity: 1;
+            }
+        }
+
+        /* --- Main Content --- */
+        #main-content {
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        /* Profile Picture Neon Glow */
+        #profile-picture {
+            border: 2px solid #fff;
+            box-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #fff, 0 0 40px rgba(255, 255, 255, 0.8); /* Stronger glow */
+            transition: box-shadow 0.3s ease-in-out;
+        }
+
+        /* Title Neon Glow */
+        #main-content h1 {
+            text-shadow: 
+                0 0 7px #fff, 
+                0 0 15px #fff, 
+                0 0 25px #fff, 
+                0 0 40px rgba(255, 255, 255, 0.8); /* Stronger glow */
+        }
+
+        /* Social Icons */
+        #social-links a {
+            color: #666; /* Slightly lighter gray for better visibility */
+            transition: color 0.3s ease-in-out, text-shadow 0.3s ease-in-out;
+        }
+
+        #social-links a:hover {
+            color: #fff;
+            text-shadow: 0 0 8px #fff, 0 0 15px rgba(255, 255, 255, 0.7); /* White neon hover effect */
+        }
+        
+        /* Volume Control Styling */
+        #volume-control {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #volume-icon {
+            cursor: pointer;
+            color: #fff;
+            font-size: 1.5rem;
+            text-shadow: 0 0 5px #fff;
+        }
+
+        #volume-slider {
+            width: 100px;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.4);
+            outline: none;
+            border-radius: 2px;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+            visibility: hidden;
+        }
+        
+        #volume-slider.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #fff;
+            cursor: pointer;
+            box-shadow: 0 0 5px #fff, 0 0 10px #fff;
+        }
+
+        #volume-slider::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #fff;
+            cursor: pointer;
+            box-shadow: 0 0 5px #fff, 0 0 10px #fff;
+            border: none;
+        }
+
+    </style>
+</head>
+<body class="overflow-y-auto">
+
+    <!-- Global Background GIF -->
+    <div id="gif-background"></div>
+
+    <!-- Splash Screen -->
+    <div id="intro" class="cursor-pointer">
+        <p id="intro-text">Click to enter...</p>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" class="text-center p-4">
+        
+        <!-- Volume Control -->
+        <div id="volume-control">
+            <i id="volume-icon" class="fa-solid fa-volume-high"></i>
+            <input type="range" min="0" max="1" step="0.01" value="0.3" id="volume-slider" class="hidden">
+        </div>
+
+        <!-- Profile Picture (GIF) -->
+        <div class="mb-6">
+            <img 
+                id="profile-picture"
+                class="w-32 h-32 md:w-48 md:h-48 rounded-full mx-auto object-cover" 
+                src="https://i.pinimg.com/originals/43/bf/2f/43bf2fb4c696e8fe61bba14ccf469bf8.gif" 
+                alt="Profile GIF"
+            >
+        </div>
+
+        <!-- Name/Title -->
+        <h1 class="text-3xl md:text-5xl font-bold mb-8 tracking-widest">
+            シャドウ
+        </h1>
+
+        <!-- Social Media Links -->
+        <div id="social-links" class="flex space-x-6 justify-center text-3xl md:text-4xl">
+            <!-- Discord -->
+            <a href="https://discord.gg/tfcUva7t8c" target="_blank" aria-label="Discord">
+                <i class="fab fa-discord"></i>
+            </a>
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/s.kvrpx._jz/" target="_blank" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <!-- TikTok -->
+            <a href="https://www.tiktok.com/@_dexter_660?_t=ZS-90380onU2bg&_r=1" target="_blank" aria-label="TikTok">
+                <i class="fab fa-tiktok"></i>
+            </a>
+            <!-- Facebook (แทนที่ YouTube) -->
+            <a href="https://www.facebook.com/share/162U5BYKR8/?mibextid=wwXIfr" target="_blank" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Audio Tag (Hidden) -->
+    <audio id="background-music" loop>
+        <!-- **[เพลงของคุณ]** 4bang - WHY U SO BAD (ลิงก์ดาวน์โหลดโดยตรง) -->
+        <!-- หมายเหตุ: ลิงก์ดาวน์โหลดโดยตรงลักษณะนี้มักจะหมดอายุ ถ้าเพลงหายไปอีกในภายหลัง ต้องหา URL MP3 ใหม่ที่ใช้งานได้ถาวรมาแทนที่ -->
+        <source src="https://node20.dlmate.cc/api/dl?link=https%3A%2F%2Fmu.123tokyo.xyz%2Fget.php%2Fe%2F0a%2FJ0D171ULdu8.mp3%3Fn%3D4bang%2520-%2520WHY%2520U%2520SO%2520BAD%2520feat.%2520K-SLZZ%252C%2520Lil%2520lord%2520%2528Prod.Eskimo%2529%2520%2528Official%2520Audio%2529%26uT%3DR%26uN%3DZnJlZXNvZnR3YXJlNzg%253D%26h%3DWuUb5unx9QAGBq8qX4OYQQ%26s%3D1758899456%26uT%3DR%26uN%3DZnJlZXNvZnR3YXJlNzg%253D" type="audio/mp3">
+        
+        Your browser does support the audio element.
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const introScreen = document.getElementById('intro');
+            const mainContent = document.getElementById('main-content');
+            const backgroundMusic = document.getElementById('background-music');
+            const volumeSlider = document.getElementById('volume-slider');
+            const volumeIcon = document.getElementById('volume-icon');
+
+            // Set initial volume from the slider value
+            backgroundMusic.volume = parseFloat(volumeSlider.value);
+            updateVolumeIcon(backgroundMusic.volume);
+
+            // 1. Splash Screen Logic
+            introScreen.addEventListener('click', () => {
+                // Start music (must be triggered by user action)
+                backgroundMusic.play().catch(error => {
+                    console.error("Autoplay failed:", error);
+                    // On some browsers, play() must be inside an async function or click handler
+                });
+
+                // Fade out intro screen
+                introScreen.style.opacity = '0';
+                introScreen.style.visibility = 'hidden';
+                
+                // Fade in main content
+                mainContent.style.opacity = '1';
+                
+                // Allow scrolling after content appears
+                document.body.style.overflow = 'auto';
+            });
+
+
+            // 2. Volume Control Logic
+
+            // Function to update the speaker icon based on volume level
+            function updateVolumeIcon(volume) {
+                if (volume === 0) {
+                    volumeIcon.className = 'fa-solid fa-volume-off';
+                } else if (volume > 0 && volume < 0.5) {
+                    volumeIcon.className = 'fa-solid fa-volume-low';
+                } else {
+                    volumeIcon.className = 'fa-solid fa-volume-high';
+                }
+            }
+
+            // Toggle slider visibility when icon is clicked
+            volumeIcon.addEventListener('click', () => {
+                volumeSlider.classList.toggle('active');
+            });
+
+            // Adjust volume when slider is moved
+            volumeSlider.addEventListener('input', (event) => {
+                const newVolume = parseFloat(event.target.value);
+                backgroundMusic.volume = newVolume;
+                updateVolumeIcon(newVolume);
+            });
+        });
+    </script>
+</body>
+</html>
